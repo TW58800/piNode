@@ -175,7 +175,7 @@ const handleMotorHMIrequest = (req, res, pathname) => {
           const length = parseInt(obj["length"]);
           let result = {};
           result = await i2cRead(address, register, length);
-          res.writeHead(200, {'Content-Type': 'text/plain'});
+          res.writeHead(200, {'Content-Type': 'application/json'});
           res.end(JSON.stringify(result));          
         }
         catch {
