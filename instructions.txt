@@ -14,10 +14,10 @@ sudo systemctl restart smbd;
 
 "copy piNode project folder to the pi"
 
-sudo apt install nodejs;
-sudo apt install npm;
+sudo apt install nodejs -y;
+sudo apt install npm -y;
 cd piNode;
-npm install;
+sudo npm install;
 sudo chmod 644 /home/pi/piNode/services/camera-stream.service;
 sudo chmod 644 /home/pi/piNode/services/piNode.service;
 sudo chmod 644 /home/pi/piNode/services/ip2serial_comms.service;

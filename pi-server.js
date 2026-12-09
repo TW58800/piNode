@@ -218,14 +218,40 @@ const handleCameraHMIrequest = (req, res, pathname) => {
             console.log('payload contains command to restart camera');
             res.writeHead(200, {'Content-Type': 'text/plain'});
             res.write('cam restart');
-            res.end();            
+            res.end();
             try {
               exec('sudo systemctl restart camera-stream.service');
-              //exec(' ');
-              //exec('libcamera-vid -t 0 -n --width 1080 --height 1920 -b 10000000 --framerate 10 --codec mjpeg --inline --listen -o tcp://0.0.0.0:1234');
-              console.log('camera stream restarting');              
+              console.log('camera stream restarting');
             }
             catch {console.log('camera restart failed')};
+	          break;
+  	      }
+          case 'cam-night': {
+            console.log('payload contains command to switch camera to night mode');
+            res.writeHead(200, {'Content-Type': 'text/plain'});
+            res.write('cam night mode');
+            res.end();
+            try {
+              exec(' ');
+              exec('sudo systemctl stop camera-stream.service');
+              exec('sudo systemctl start camera-stream-night.service');
+              console.log('camera switching to night mode');
+            }
+            catch {console.log('camera failed to switch to night mode')};
+	          break;
+  	      }
+          case 'cam-day': {
+            console.log('payload contains command to switch camera to day mode');
+            res.writeHead(200, {'Content-Type': 'text/plain'});
+            res.write('cam day mode');
+            res.end();
+            try {
+              exec(' ');
+              exec('sudo systemctl stop camera-stream-night.service');
+              exec('sudo systemctl start camera-stream.service');
+              console.log('camera switching to day mode');
+            }
+            catch {console.log('camera failed to switch to day mode')};
 	          break;
   	      }
 	        default: {
