@@ -1,11 +1,16 @@
- [Unit]
- Description=Camera Stream
- After=multi-user.target
+[Unit]
+Description=Camera Stream
+After=network-online.target
+Wants=network-online.target
 
- [Service]
- Type=idle
- #ExecStart=/usr/bin/python /home/pi/piNode/cameraHMI/camerastream.py > /home/pi/camerastream.log 2>&1 
- ExecStart=/usr/bin/python /home/pi/piNode/cameraHMI/run-raspicam.py > /home/pi/camerastream.log 2>&1
+[Service]
+Type=simple
+User=pi
+Group=video
+ExecStart=/usr/bin/python /home/pi/piNode/cameraHMI/run-raspicam.py > /home/pi/camerastream.log 2>&1
+#ExecStart= /home/pi/piNode/cameraHMI/camerastream.sh
+Restart=always
+RestartSec=5
 
- [Install]
- WantedBy=multi-user.target
+[Install]
+WantedBy=multi-user.target
