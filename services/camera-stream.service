@@ -8,7 +8,7 @@ Type=simple
 User=pi
 Group=video
 ExecStart=/usr/bin/python /home/pi/piNode/cameraHMI/run-raspicam.py > /home/pi/camerastream.log 2>&1
-#ExecStart= /home/pi/piNode/cameraHMI/camerastream.sh
+#ExecStart= /home/pi/piNode/cameraHMI/run-raspicam.sh
 Restart=always
 RestartSec=5
 
