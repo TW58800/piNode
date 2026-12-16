@@ -16,8 +16,10 @@ sudo systemctl restart smbd;
 
 sudo apt install nodejs -y;
 sudo apt install npm -y;
+sudo apt install vlc -y;
 cd piNode;
 sudo npm install;
+sudo chmod +x /home/pi/piNode/cameraHMI/run-raspicam.sh;
 sudo chmod 644 /home/pi/piNode/services/camera-stream.service;
 sudo chmod 644 /home/pi/piNode/services/piNode.service;
 sudo chmod 644 /home/pi/piNode/services/ip2serial_comms.service;
